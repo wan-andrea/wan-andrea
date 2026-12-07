@@ -10,7 +10,9 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: lowlighter/metrics@latest
+      # Fork of lowlighter/metrics that uses Projects v2 (classic was sunset); pinned to a commit.
+      # Upstream issue: https://github.com/lowlighter/metrics/issues/1706
+      - uses: stalomeow/metrics@4fca5f91c5432c68955ea66a8fa7c6a51f58644e
         with:
           token: ${{ secrets.METRICS_TOKEN }}
           user: ${{ github.repository_owner }}
